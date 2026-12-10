@@ -56,3 +56,14 @@
 - Railway container filesystem സ്ഥിരമായ storage ആയി കരുതരുത്. GoFile tracker പോലുള്ള restart കഴിഞ്ഞും നിലനിൽക്കേണ്ട ഡാറ്റയ്ക്ക് Railway Volume അല്ലെങ്കിൽ external storage configure ചെയ്യുക.
 - Railway-യിലെ deployment ഈ ZIP-ന്റെ build/start configuration ആണ്; വിജയകരമായ live deployment Railway account-ിൽ GitHub connect ചെയ്ത് Variables നൽകുന്നതിന് ശേഷമേ ഉറപ്പാക്കാനാകൂ.
 - Termux-ൽ പഴയപോലെ `python bot.py` ഉപയോഗിച്ച് പ്രവർത്തിപ്പിക്കാം; Railway files ചേർത്തത് നിലവിലെ bot Python modules മാറ്റുന്നില്ല.
+
+
+## config.yaml Support (പുതിയത്)
+
+- `config.yaml` ഇപ്പോൾ optional ആയി project root-ൽ ചേർത്തിട്ടുണ്ട്.
+- `bot.py`-യുടെ തുടക്കത്തിൽ YAML വായിച്ച് നിലവിലെ modules ഉപയോഗിക്കുന്ന Environment Variables-ലേക്ക് ആവശ്യമായ values മാറ്റുന്നു.
+- Railway Variables-ൽ നൽകിയ value-കൾക്ക് മുൻഗണനയുണ്ട്; അതിനാൽ Railway Variables `config.yaml`-നെ override ചെയ്യും.
+- `config.yaml`-ൽ നിങ്ങളുടെ സ്വന്തം API ID, API Hash, Bot Token, MongoDB URI എന്നിവ പൂരിപ്പിക്കാം. അല്ലെങ്കിൽ Railway Variables മാത്രം ഉപയോഗിക്കാം.
+- `config.yaml` ഉപയോഗിക്കുമ്പോൾ `PyYAML` dependency `requirements.txt`-ൽ ചേർത്തിട്ടുണ്ട്.
+- ഈ YAML loader നിലവിലെ Python feature handlers മാറ്റുന്നില്ല. Screenshot-ലെ എല്ലാ sample fields-ഉം ഈ bot-ൽ നിലവിൽ ഉപയോഗിക്കുന്നതല്ല; ഇവിടെ ചേർത്തത് code-ൽ പിന്തുണയുള്ള configuration-കൾക്കാണ്.
+- `CONFIG_FILE` environment variable ഉപയോഗിച്ച് വേറൊരു YAML file path നൽകാം; default `config.yaml` ആണ്.

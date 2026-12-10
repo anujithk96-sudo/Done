@@ -20,4 +20,4 @@ google-auth>=2.35.0
 
 google-auth-httplib2>=0.2.0
 
-motor
+motor\nPyYAML>=6.0.2\n

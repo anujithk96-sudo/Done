@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.git/
+.gitignore
+downloads/
+*.log
+.DS_Store

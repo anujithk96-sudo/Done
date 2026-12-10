@@ -1,0 +1,35 @@
+# Optional bot configuration.
+# Fill in your own values. Keep this file private; never commit real tokens publicly.
+# Railway Variables override values in this file.
+
+telegram:
+  api_id: 0
+  api_hash: "YOUR_TELEGRAM_API_HASH"
+  bot_token: "YOUR_BOT_TOKEN"
+
+database:
+  uri: "YOUR_MONGODB_CONNECTION_URI"
+  name: "AnujithBotDB"
+
+bot:
+  admin_ids: "123456789"
+  owner_username: "Allu_Otts_Support"
+  log_channel_id: "-1004441596603"
+  allowed_group_id: "0"
+  database_channel_id: "-1004396122384"
+
+download:
+  jiohotstar_cookies: "cookies.txt"
+
+gofile:
+  token: ""
+  folder_id: ""
+  proxy: ""
+  log_channel_id: ""
+  banner_path: ""
+
+google_drive:
+  folder_id: ""
+  log_channel_id: ""
+  banner_path: ""
+  token_path: "token.pickle"
