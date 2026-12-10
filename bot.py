@@ -16,6 +16,35 @@ import html
 import json
 from datetime import datetime, timedelta
 from urllib.parse import urlparse
+
+# Optional config.yaml loader. Railway dashboard Variables override YAML values.
+def _load_config_yaml():
+    config_file = os.environ.get("CONFIG_FILE", "config.yaml")
+    if not os.path.isfile(config_file):
+        return
+    try:
+        import yaml
+        with open(config_file, "r", encoding="utf-8") as stream:
+            values = yaml.safe_load(stream) or {}
+    except Exception as exc:
+        raise RuntimeError(f"Cannot read {config_file}: {exc}") from exc
+    if not isinstance(values, dict):
+        raise RuntimeError(f"{config_file} must contain a YAML mapping")
+
+    # Flat Railway-style variable names are supported directly.
+    for key in (
+        "API_ID", "API_HASH", "BOT_TOKEN", "DATABASE_URI", "DATABASE_NAME",
+        "LOG_CHANNEL_ID", "ALLOWED_GROUP_ID", "ADMIN_IDS", "OWNER_USERNAME",
+        "DATABASE_CHANNEL_ID", "JIOHOTSTAR_COOKIES", "GOFILE_TOKEN",
+        "GOFILE_FOLDER_ID", "GOFILE_PROXY", "GOFILE_LOG_CHANNEL_ID",
+        "GDRIVE_FOLDER_ID", "GDRIVE_LOG_CHANNEL_ID", "GDRIVE_TOKEN_PATH",
+    ):
+        value = values.get(key)
+        if value is not None and key not in os.environ:
+            os.environ[key] = str(value)
+
+_load_config_yaml()
+
 from pyrogram import Client, filters, idle, StopPropagation
 from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton, CallbackQuery, ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRemove, InputMediaPhoto
 from pyrogram.errors import UserNotParticipant, FloodWait, UserIsBlocked, InputUserDeactivated, PeerIdInvalid
@@ -54,7 +83,7 @@ API_HASH = os.environ.get("API_HASH", "")
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
 
 # Channel IDs
-DATABASE_CHANNEL_ID = -1003734307723
+DATABASE_CHANNEL_ID = int(os.environ.get("DATABASE_CHANNEL_ID", "-1003734307723"))
 CLOUD_DB_CHANNEL_ID = -1003734307723
 LOG_CHANNEL_ID = int(os.environ.get("LOG_CHANNEL_ID", "-1004441596603"))
 ALLOWED_GROUP_ID = int(os.environ.get("ALLOWED_GROUP_ID", "0"))
