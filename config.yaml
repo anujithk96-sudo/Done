@@ -1,35 +1,22 @@
-# Optional bot configuration.
-# Fill in your own values. Keep this file private; never commit real tokens publicly.
-# Railway Variables override values in this file.
+# ALLU OTT Bot configuration
+# Keep this file PRIVATE. Do not upload it to a public GitHub repository.
+# Railway dashboard Variables override values in this file.
 
-telegram:
-  api_id: 0
-  api_hash: "YOUR_TELEGRAM_API_HASH"
-  bot_token: "YOUR_BOT_TOKEN"
+API_ID: "29340327"
+API_HASH: "d963ddbf88030085b72cb3250195a12b"
+BOT_TOKEN: "8578964954:AAGhCxm5F-tYDIwWatshdO8axQjWGPYsNGE"
 
-database:
-  uri: "YOUR_MONGODB_CONNECTION_URI"
-  name: "AnujithBotDB"
+DATABASE_CHANNEL_ID: "-1004396122384"
+LOG_CHANNEL_ID: "-1004441596603"
+ALLOWED_GROUP_ID: "-1004469948715"
+OWNER_USERNAME: "Allu_Otts_Support"
 
-bot:
-  admin_ids: "123456789"
-  owner_username: "Allu_Otts_Support"
-  log_channel_id: "-1004441596603"
-  allowed_group_id: "0"
-  database_channel_id: "-1004396122384"
+# Gofile Configuration
+GOFILE_TOKEN: "UTbWgaxdlFAEzB0MkRfsMYcYcE9y3eAU"
+GOFILE_FOLDER_ID: "9718dfd6-0ad4-4952-814d-4cf97c8edceb"
 
-download:
-  jiohotstar_cookies: "cookies.txt"
+# Google Drive Configuration
+GDRIVE_FOLDER_ID: "1-Oes2Qw6cMmVNUMncRUBE1bPwcQ8Pd91"
 
-gofile:
-  token: ""
-  folder_id: ""
-  proxy: ""
-  log_channel_id: ""
-  banner_path: ""
-
-google_drive:
-  folder_id: ""
-  log_channel_id: ""
-  banner_path: ""
-  token_path: "token.pickle"
+# MongoDB connection string must be supplied separately.
+DATABASE_URI: "YOUR_MONGODB_CONNECTION_URI"
