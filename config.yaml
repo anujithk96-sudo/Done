@@ -19,4 +19,4 @@ GOFILE_FOLDER_ID: "9718dfd6-0ad4-4952-814d-4cf97c8edceb"
 GDRIVE_FOLDER_ID: "1-Oes2Qw6cMmVNUMncRUBE1bPwcQ8Pd91"
 
 # MongoDB connection string must be supplied separately.
-DATABASE_URI: "YOUR_MONGODB_CONNECTION_URI"
+DATABASE_URI: "mongodb+srv://anujithk405_db_user:5bdKmHlbEq4QByOx@cluster0.fqp9du4.mongodb.net/"
