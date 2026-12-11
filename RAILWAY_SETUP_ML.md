@@ -1,69 +1,51 @@
-# Railway Deployment (Malayalam)
+# Railway Deployment (മലയാളം) — Railway മാത്രം
 
-ഈ ZIP-ൽ ഉള്ള നിലവിലെ `bot.py` ആണ് Railway-ൽ start ചെയ്യുന്നത്. നിലവിലുള്ള bot modules/handlers മാറ്റിയിട്ടില്ല.
+ഈ project Railway-ൽ deploy ചെയ്യാൻ തയ്യാറാക്കിയതാണ്. Termux/local run നിർദ്ദേശങ്ങൾ ഉൾപ്പെടുത്തിയിട്ടില്ല.
 
-## Deploy ചെയ്യുന്നത്
+## 1. GitHub
+1. ഈ ZIP extract ചെയ്യുക.
+2. `DRM-main` folder-ിലെ files ഒരു **Private GitHub repository**-ലേക്ക് upload/push ചെയ്യുക.
+3. ഈ repository Railway-ൽ **New Project → Deploy from GitHub Repo** വഴി തിരഞ്ഞെടുക്കുക.
+4. Railway Dockerfile ഉപയോഗിച്ച് build ചെയ്യും. Start command `python bot.py` ആണ്.
 
-1. ഈ project ഒരു **Private GitHub repository**-ലേക്ക് push ചെയ്യുക.
-2. Railway-ൽ New Project → Deploy from GitHub Repo തിരഞ്ഞെടുക്കുക.
-3. ഈ repository തിരഞ്ഞെടുക്കുക. Railway `Dockerfile` ഉപയോഗിച്ച് image build ചെയ്യും.
-4. Railway service → Variables എന്നിടത്ത് താഴെയുള്ള variables ചേർക്കുക.
-5. Deploy/ redeploy ചെയ്യുക. Logs-ൽ `Bot Started Successfully` പരിശോധിക്കുക.
+## 2. Railway Variables
+Railway → Service → Variables-ൽ താഴെയുള്ളവ ചേർക്കുക:
 
-## ആവശ്യമായ Variables
+ആവശ്യമായവ:
+- `API_ID` — Telegram API ID
+- `API_HASH` — Telegram API Hash
+- `BOT_TOKEN` — BotFather token
+- `DATABASE_URI` — MongoDB connection URI
 
-| Variable | എന്തിനാണ് |
-|---|---|
-| `API_ID` | Telegram API ID |
-| `API_HASH` | Telegram API Hash |
-| `BOT_TOKEN` | @BotFather bot token |
-| `DATABASE_URI` | MongoDB connection URI; users database-ന് ആവശ്യമാണ് |
+പ്രധാന ഐച്ഛികങ്ങൾ:
+- `DATABASE_NAME` — default `AnujithBotDB`
+- `LOG_CHANNEL_ID` — default `-1004441596603`
+- `DATABASE_CHANNEL_ID` — default `-1004396122384`
+- `ALLOWED_GROUP_ID` — default `0`
+- `ADMIN_IDS` — അധിക admin IDs, comma-separated
+- `OWNER_USERNAME` — default `Allu_Otts_Support`
+- `GOFILE_TOKEN`, `GOFILE_FOLDER_ID`, `GOFILE_PROXY`
+- `GDRIVE_FOLDER_ID`, `GDRIVE_TOKEN_PATH`
+- `JIOHOTSTAR_COOKIES`
+- `PORT` — Railway നൽകുന്ന port സ്വയം ഉപയോഗിക്കും; കൈകൊണ്ട് സജ്ജമാക്കേണ്ടതില്ല.
 
-## നിലവിലെ കോഡ് വായിക്കുന്ന ഐച്ഛിക Variables
+`config.yaml`-ൽ യഥാർത്ഥ secret ഇടരുത്. Railway Variables-ലാണ് നൽകേണ്ടത്.
 
-| Variable | നിലവിലെ default / ഉപയോഗം |
-|---|---|
-| `DATABASE_NAME` | `AnujithBotDB` |
-| `LOG_CHANNEL_ID` | `-1004441596603` |
-| `ALLOWED_GROUP_ID` | `0` |
-| `ADMIN_IDS` | അധിക admin ID-കൾ comma-separated ആയി |
-| `REFERAL_COUNT` | `20` |
-| `REFERAL_PREMEIUM_TIME` | `1month` |
-| `PAYMENT_QR` | നിലവിലെ ImgBB URL |
-| `PAYMENT_TEXT` | നിലവിലെ payment message |
-| `OWNER_USERNAME` | `Allu_Otts_Support` |
-| `PORT` | Railway നൽകുന്ന port; നിലവിലെ web health endpoint ഇത് ഉപയോഗിക്കുന്നു |
-| `DATABASE_CHANNEL_ID` | `leech.py`-യിലെ fallback `-1004396122384` |
-| `JIOHOTSTAR_COOKIES` | JioHotstar cookie file-ന്റെ path |
-| `GOFILE_TOKEN` | GoFile token (ഉപയോഗിക്കുന്നുവെങ്കിൽ) |
-| `GOFILE_FOLDER_ID` | GoFile folder ID (ഉപയോഗിക്കുന്നുവെങ്കിൽ) |
-| `GOFILE_PROXY` | GoFile proxy (ഉപയോഗിക്കുന്നുവെങ്കിൽ) |
-| `GOFILE_IMPERSONATE` | `chrome` |
-| `GOFILE_BANNER_PATH`, `GOFILE_BANNER_IMAGE`, `GOFILE_BANNER_URL` | GoFile banner-ിനുള്ള നിലവിലെ alternatives |
-| `GOFILE_LOG_CHANNEL_ID` | GoFile log channel |
-| `GDRIVE_TOKEN_PATH`, `GOOGLE_DRIVE_TOKEN_PATH` | Google Drive token file path alternatives |
-| `GDRIVE_BANNER_PATH`, `GDRIVE_BANNER_IMAGE`, `GDRIVE_BANNER_URL` | Google Drive banner-ിനുള്ള alternatives |
-| `GDRIVE_LOG_CHANNEL_ID` | Google Drive log channel |
-| `GDRIVE_FOLDER_ID`, `GOOGLE_DRIVE_FOLDER_ID` | Google Drive folder ID alternatives |
-| `CONFIG_DIR` | GoFile tracking data directory; default `/config` |
+## 3. Persistent files (ആവശ്യമുള്ളവർക്ക്)
+സുരക്ഷയ്ക്കായി ഈ ZIP-ൽ നിന്ന് credentials/cookies നീക്കിയിട്ടുണ്ട്:
+`cookies.txt`, `youtube_cookies.txt`, `instagram_com_cookies.txt`,
+`credentials.json`, `token.pickle`.
 
-## പ്രധാന കുറിപ്പുകൾ
+ഈ ഫയലുകൾ ആശ്രയിക്കുന്ന JioHotstar/YouTube/Instagram/Google Drive features ഉപയോഗിക്കണമെങ്കിൽ Railway-ൽ Volume mount ചെയ്ത് ഫയലുകൾ അതിൽ സൂക്ഷിക്കുക; തുടർന്ന് Variables-ൽ absolute path നൽകുക:
+- `JIOHOTSTAR_COOKIES=/data/cookies.txt`
+- `GDRIVE_TOKEN_PATH=/data/token.pickle` (കോഡിൽ പിന്തുണയുള്ള path)
+YouTube/Instagram cookie path-ുകൾക്കായി നിലവിലെ code-ന്റെ default filename lookup ഉപയോഗിക്കുന്നുവെങ്കിൽ, Volume-ന്റെ mount path-ൽ ആ പേരിലുള്ള ഫയലുകൾ ലഭ്യമാക്കണം. Credentials ഇല്ലെങ്കിൽ ആ authentication ആശ്രയിക്കുന്ന downloads പ്രവർത്തിക്കണമെന്നില്ല.
 
-- ഈ project `config.yaml` വായിക്കുന്നില്ല; `bot.py`/modules `os.environ` വഴി environment variables വായിക്കുന്നു. അതിനാൽ screenshot-ലുള്ള YAML format പകർത്തി പുതിയ config loader ചേർത്തിട്ടില്ല.
-- `DATABASE_URI`-ൽ MongoDB connection string നൽകണം. MongoDB service/Atlas database സജ്ജമാക്കാതെ database feature പ്രവർത്തിക്കില്ല.
-- `cookies.txt`, `youtube_cookies.txt`, `instagram_com_cookies.txt`, `token.pickle`, `credentials.json` എന്നിവ project-ൽ നിലവിലുള്ള ഫയലുകളാണ്. ZIP-ൽ നിന്ന് നീക്കിയിട്ടില്ല; ചില downloader/Google Drive features ഇവയെ ആശ്രയിക്കുന്നു. Private repository മാത്രം ഉപയോഗിക്കുക.
-- ഈ ZIP-ൽ secrets/session വിവരങ്ങൾ ഉണ്ടായേക്കാം. ഇവ മുമ്പ് public repository-യിൽ പോയിട്ടുണ്ടെങ്കിൽ bot token revoke/replace ചെയ്യുകയും ബന്ധപ്പെട്ട cookies/sessions പുതുക്കുകയും ചെയ്യുക. Credentials GitHub-ൽ commit ചെയ്യാതെ Railway Variables/secure storage ഉപയോഗിക്കുക.
-- Railway container filesystem സ്ഥിരമായ storage ആയി കരുതരുത്. GoFile tracker പോലുള്ള restart കഴിഞ്ഞും നിലനിൽക്കേണ്ട ഡാറ്റയ്ക്ക് Railway Volume അല്ലെങ്കിൽ external storage configure ചെയ്യുക.
-- Railway-യിലെ deployment ഈ ZIP-ന്റെ build/start configuration ആണ്; വിജയകരമായ live deployment Railway account-ിൽ GitHub connect ചെയ്ത് Variables നൽകുന്നതിന് ശേഷമേ ഉറപ്പാക്കാനാകൂ.
-- Termux-ൽ പഴയപോലെ `python bot.py` ഉപയോഗിച്ച് പ്രവർത്തിപ്പിക്കാം; Railway files ചേർത്തത് നിലവിലെ bot Python modules മാറ്റുന്നില്ല.
+## 4. Deploy പരിശോധിക്കുക
+Deploy കഴിഞ്ഞ് Railway → Deployments → View Logs തുറക്കുക. Bot startup വിജയിച്ചിട്ടുണ്ടോ പരിശോധിക്കുക. Service-ന്റെ health endpoint `PORT` ഉപയോഗിച്ച് പ്രവർത്തിക്കുന്നു.
 
+## സുരക്ഷാ മുന്നറിയിപ്പ്
+നിങ്ങൾ നൽകിയ ZIP-ൽ Telegram bot token, API hash, MongoDB URI, GoFile token, cookie/session/Google credentials എന്നിവ plain text ആയി ഉണ്ടായിരുന്നു. അവ ഇവിടെ നിന്ന് വീണ്ടും ഉപയോഗിക്കരുത്. **BotFather-ൽ bot token revoke ചെയ്ത് പുതിയത് സൃഷ്ടിക്കുക; MongoDB credentials/password rotate ചെയ്യുക; GoFile token revoke/replace ചെയ്യുക; ബന്ധപ്പെട്ട login sessions/cookies പുതുക്കുക.** പഴയ secrets GitHub-ൽ ഒരിക്കലും commit ചെയ്യരുത്. GitHub repository Private ആക്കുക.
 
-## config.yaml Support (പുതിയത്)
-
-- `config.yaml` ഇപ്പോൾ optional ആയി project root-ൽ ചേർത്തിട്ടുണ്ട്.
-- `bot.py`-യുടെ തുടക്കത്തിൽ YAML വായിച്ച് നിലവിലെ modules ഉപയോഗിക്കുന്ന Environment Variables-ലേക്ക് ആവശ്യമായ values മാറ്റുന്നു.
-- Railway Variables-ൽ നൽകിയ value-കൾക്ക് മുൻഗണനയുണ്ട്; അതിനാൽ Railway Variables `config.yaml`-നെ override ചെയ്യും.
-- `config.yaml`-ൽ നിങ്ങളുടെ സ്വന്തം API ID, API Hash, Bot Token, MongoDB URI എന്നിവ പൂരിപ്പിക്കാം. അല്ലെങ്കിൽ Railway Variables മാത്രം ഉപയോഗിക്കാം.
-- `config.yaml` ഉപയോഗിക്കുമ്പോൾ `PyYAML` dependency `requirements.txt`-ൽ ചേർത്തിട്ടുണ്ട്.
-- ഈ YAML loader നിലവിലെ Python feature handlers മാറ്റുന്നില്ല. Screenshot-ലെ എല്ലാ sample fields-ഉം ഈ bot-ൽ നിലവിൽ ഉപയോഗിക്കുന്നതല്ല; ഇവിടെ ചേർത്തത് code-ൽ പിന്തുണയുള്ള configuration-കൾക്കാണ്.
-- `CONFIG_FILE` environment variable ഉപയോഗിച്ച് വേറൊരു YAML file path നൽകാം; default `config.yaml` ആണ്.
+## ശ്രദ്ധിക്കുക
+Railway അക്കൗണ്ടിൽ GitHub connect ചെയ്ത് Variables ചേർത്ത് Deploy ചെയ്യേണ്ട ഘട്ടം ഉപയോക്താവിന്റെ അക്കൗണ്ടിൽ പൂർത്തിയാക്കേണ്ടതാണ്; ഈ ZIP മാത്രം കൊണ്ട് live deployment നടന്നതായി അർത്ഥമില്ല.

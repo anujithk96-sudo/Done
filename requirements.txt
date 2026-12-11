@@ -1,7 +1,7 @@
-pyrogram
+pyrogram>=2.0.106
 tgcrypto
 aiohttp
-git+https://github.com/yt-dlp/yt-dlp.git
+yt-dlp
 ffmpeg-python
 pytz
 requests
@@ -9,16 +9,9 @@ beautifulsoup4
 pathvalidate
 curl_cffi
 terabox-downloader
-
-pyrogram>=2.0.106
-tgcrypto
-yt-dlp
 requests-toolbelt>=1.0.0
-
 google-api-python-client>=2.150.0
 google-auth>=2.35.0
-
 google-auth-httplib2>=0.2.0
-
 motor
 PyYAML>=6.0.2
